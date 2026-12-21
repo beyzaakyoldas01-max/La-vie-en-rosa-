@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LA VIE EN ROSA — Nail Studio | Randevu & Damga Kartı</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        rosewood: { DEFAULT: '#b58376', dark: '#8f5f53', light: '#d8b4aa' },
+                        blush: { 50: '#fdf9f6', 100: '#f8efe9', 200: '#efe0d6', 300: '#e2c9ba' },
+                        ink: '#2d2320'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8efe9;
+            background-image: radial-gradient(at 20% 10%, #ffffff 0px, transparent 55%),
+                              radial-gradient(at 85% 25%, #efe0d6 0px, transparent 50%),
+                              linear-gradient(180deg, #fdf9f6 0%, #f5eae2 100%);
+            color: #2d2320;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .card-surface {
+            background: rgba(255, 253, 251, 0.92);
+            border: 1px solid rgba(181, 131, 118, 0.35);
+            box-shadow: 0 10px 28px -10px rgba(45, 35, 32, 0.08);
+        }
+        .btn-primary { background: #2d2320; color: #fdf9f6; transition: all 0.2s ease; }
+        .btn-primary:hover:not(:disabled) { background: #8f5f53; }
+        .stamp-on { background: linear-gradient(135deg, #c79587 0%, #9b6a5d 100%); color: #ffffff; border: 1.5px solid #2d2320; }
+        .stamp-off { background: #fdf9f6; color: #8f5f53; border: 1.5px dashed rgba(181, 131, 118, 0.65); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between pb-10">
+
+    <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+    <header class="pt-6 pb-4 px-4 max-w-3xl mx-auto w-full">
+        <div class="flex justify-center mb-4">
+            <div class="card-surface p-1 rounded-full inline-flex gap-1">
+                <button type="button" id="nav-customer" onclick="switchView('customer')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-ink text-blush-50 transition">Müşteri Ekranı</button>
+                <button type="button" id="nav-admin" onclick="switchView('admin')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-ink hover:bg-blush-200/60 transition">Stüdyo Paneli</button>
+            </div>
+        </div>
+
+        <div class="card-surface rounded-3xl py-6 px-5 text-center relative overflow-hidden">
+            <div class="inline-flex items-center justify-center w-16 h-12 rounded-2xl border border-rosewood/40 bg-blush-50 mb-2">
+                <span class="font-serif text-2xl font-bold tracking-tight text-rosewood-dark">LVR</span>
+            </div>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold tracking-[0.14em] text-ink uppercase">LA VIE EN ROSA</h1>
+            <div class="flex items-center justify-center gap-3 mt-1.5">
+                <span class="h-[1px] w-10 bg-rosewood/50"></span>
+                <span class="text-[11px] font-semibold tracking-[0.28em] text-rosewood-dark uppercase">NAIL STUDIO</span>
+                <span class="h-[1px] w-10 bg-rosewood/50"></span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto w-full px-4 flex-1">
+        <section id="view-customer" class="space-y-5">
+            <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" id="sub-book" onclick="switchCustomerTab('book')" class="py-3 px-4 rounded-2xl text-sm font-semibold bg-ink text-blush-50 shadow transition">Randevu Al</button>
+                <button type="button" id="sub-card" onclick="switchCustomerTab('card')" class="py-3 px-4 rounded-2xl text-sm font-semibold card-surface text-ink hover:bg-white transition">Damga Kartım</button>
+            </div>
+
+            <div id="tab-book-content" class="space-y-5">
+                <div class="card-surface rounded-3xl p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                        <h2 class="font-serif text-2xl font-bold text-ink">1. Ana İşlem Seçimi</h2>
+                        <span class="text-[11px] px-2.5 py-1 rounded-full bg-blush-100 text-rosewood-dark border border-rosewood/30 font-medium">Pedikür hizmeti yoktur</span>
+                    </div>
+                    <div id="services-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+
+                <div class="card-surface rounded-3xl p-5">
+                    <div class="flex items-center justify-between mb-3.5">
+                        <h2 class="font-serif text-2xl font-bold text-ink">2. Ekstralar</h2>
+                        <span class="text-xs text-ink/60">İsteğe bağlı</span>
+                    </div>
+                    <div id="addons-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                    <div class="mt-4 p-3.5 rounded-2xl bg-blush-100 border border-rosewood/35 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider text-rosewood-dark font-semibold block">Tahmini Toplam</span>
+                            <strong id="live-price" class="font-serif text-2xl text-ink">600 ₺</strong>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[11px] uppercase tracking-wider text-rosewood-dark font-semibold block">Süre + Hazırlık</span>
+                            <strong id="live-duration" class="text-sm text-ink">90 dk (+15 dk)</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-surface rounded-3xl p-5">
+                    <h2 class="font-serif text-2xl font-bold text-ink mb-3">3. Tarih & Saat</h2>
+                    <div id="dates-list" class="grid grid-cols-4 sm:grid-cols-7 gap-2 mb-4"></div>
+                    <div id="slots-list" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+                    <p class="text-[11px] text-ink/60 mt-2.5">Randevular arası 15 dk sterilizasyon tamponu otomatik uygulanır.</p>
+                </div>
+
+                <div class="card-surface rounded-3xl p-5 space-y-4">
+                    <h2 class="font-serif text-2xl font-bold text-ink">4. Bilgileriniz & Onay</h2>
+
+                    <form id="booking-form" onsubmit="submitBooking(event)" class="space-y-3.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-ink mb-1">Ad Soyad *</label>
+                                <input type="text" id="inp-name" required placeholder="Örn: Selin Yılmaz" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-rosewood/35 text-sm focus:outline-none focus:border-ink">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-ink mb-1">Kayıt Kodu / Rumuz (Damga Kartı İçin) *</label>
+                                <input type="text" id="inp-phone" required placeholder="Örn: SELIN01" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-rosewood/35 text-sm focus:outline-none focus:border-ink">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-ink mb-1">Tasarım / Referans Notu</label>
+                            <input type="text" id="inp-note" placeholder="Örn: Badem form, referans notu" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-rosewood/35 text-sm focus:outline-none focus:border-ink">
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-blush-50 border border-rosewood/35 text-[11px] text-ink/85 space-y-1">
+                            <div class="font-bold text-xs text-rosewood-dark uppercase tracking-wide mb-1">Rezervasyon & Kapora Özeti</div>
+                            <p>• Kesinleşme için kapora alınır; işlem ücretinden düşülür, gelinmeyen/son dakika iptalde iade edilmez.</p>
+                            <p>• İptal veya değişiklik için en az <strong>24 saat önce</strong> haber verilmelidir.</p>
+                            <p>• Özel nail art tasarımlarda referans görsel önceden paylaşılmalı; işçilik/uzunluğa göre fiyat değişebilir.</p>
+                            <p>• Randevu saatine özen gösterilmesini rica ederiz.</p>
+                        </div>
+
+                        <div id="booking-summary" class="p-3.5 rounded-2xl bg-white border border-blush-300 text-xs space-y-1">
+                            <div class="flex justify-between gap-2"><span class="text-ink/65">İşlem:</span><strong id="sum-service" class="text-right"></strong></div>
+                            <div class="flex justify-between gap-2"><span class="text-ink/65">Ekstralar:</span><strong id="sum-addons" class="text-right">Yok</strong></div>
+                            <div class="flex justify-between gap-2"><span class="text-ink/65">Tarih & Saat:</span><strong id="sum-dt" class="text-rosewood-dark text-right">Saat seçin</strong></div>
+                        </div>
+
+                        <label class="flex items-start gap-2.5 cursor-pointer text-xs font-medium text-ink">
+                            <input type="checkbox" id="inp-policy" required class="mt-0.5 w-4 h-4 accent-ink rounded">
+                            <span>Kapora, 24 saat iptal ve tasarım bilgilendirmesini okudum, onaylıyorum.</span>
+                        </label>
+
+                        <button type="submit" class="w-full py-3.5 rounded-2xl btn-primary text-sm font-semibold">Randevu Talebi Oluştur</button>
+                    </form>
+
+                    <div id="booking-success" class="hidden p-4 rounded-2xl bg-blush-100 border border-rosewood/50 space-y-3 text-center">
+                        <div class="text-xs font-bold uppercase tracking-wider text-rosewood-dark">Kapora Bekleniyor</div>
+                        <h3 class="font-serif text-2xl font-bold text-ink">Talebiniz Alındı</h3>
+                        <div id="success-meta" class="text-xs text-left bg-white/85 p-3 rounded-xl border border-rosewood/25 space-y-1"></div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="openMyCardAfterBooking()" class="py-2.5 rounded-xl btn-primary text-xs font-semibold">Damga Kartım</button>
+                            <button type="button" onclick="resetBooking()" class="py-2.5 rounded-xl border border-rosewood/40 text-ink text-xs font-semibold hover:bg-white">Yeni Randevu</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-card-content" class="hidden space-y-5">
+                <div class="card-surface rounded-3xl p-5">
+                    <h2 class="font-serif text-2xl font-bold text-ink mb-1">Dijital Damga Kartım</h2>
+                    <p class="text-xs text-ink/70 mb-3.5">Kayıt kodunuzla damga durumunuzu ve randevularınızı görüntüleyin.</p>
+                    <form onsubmit="lookupCustomer(event)" class="flex flex-col sm:flex-row gap-2.5">
+                        <input type="text" id="lookup-phone" required placeholder="Örn: SELIN01" class="flex-1 px-4 py-2.5 rounded-xl bg-white border border-rosewood/35 text-sm focus:outline-none focus:border-ink">
+                        <button type="submit" class="px-6 py-2.5 rounded-xl btn-primary text-sm font-semibold">Kartımı Aç</button>
+                    </form>
+                </div>
+
+                <div id="loyalty-card-box" class="hidden space-y-4">
+                    <div class="rounded-3xl p-6 border border-rosewood/50 shadow-md" style="background: linear-gradient(135deg, #fdf9f6 0%, #efe0d6 100%);">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <span class="text-[10px] font-bold tracking-[0.22em] text-rosewood-dark uppercase">Sadakat Kartı</span>
+                                <h3 id="card-name" class="font-serif text-2xl font-bold text-ink"></h3>
+                                <p id="card-phone" class="text-xs text-ink/70"></p>
+                            </div>
+                            <span class="font-serif text-xl font-bold text-rosewood-dark">LVR</span>
+                        </div>
+                        <div id="reward-alert" class="hidden mb-4 p-3 rounded-2xl bg-ink text-blush-50 text-center text-xs font-semibold">Her 6. İşlemde %20 İndirim Hakkınız Aktif!</div>
+                        <div id="stamps-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 my-4"></div>
+                        <div class="flex items-center justify-between pt-3 border-t border-rosewood/30 text-xs">
+                            <span class="font-semibold text-ink">Her 6. İşlemde %20 İndirim!</span>
+                            <strong id="stamp-count-text" class="text-rosewood-dark">0 / 6</strong>
+                        </div>
+                    </div>
+                    <div class="card-surface rounded-3xl p-5">
+                        <h3 class="font-serif text-xl font-bold text-ink mb-3">Randevularım</h3>
+                        <div id="customer-appts" class="space-y-2.5"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-admin" class="hidden space-y-5">
+            <div id="admin-login" class="card-surface rounded-3xl p-6 max-w-sm mx-auto text-center space-y-3.5">
+                <h2 class="font-serif text-2xl font-bold text-ink">Stüdyo Paneli</h2>
+                <p class="text-xs text-ink/70">Randevu onayı, kapora takibi ve damga yönetimi için PIN girin.</p>
+                <form onsubmit="loginAdmin(event)" class="space-y-3">
+                    <input type="password" id="admin-pin" maxlength="6" inputmode="numeric" required placeholder="••••" class="w-36 mx-auto block text-center tracking-[0.45em] text-lg font-bold py-2.5 rounded-xl bg-white border border-rosewood/40">
+                    <button type="submit" class="w-full py-2.5 rounded-xl btn-primary text-sm font-semibold">Giriş Yap</button>
+                </form>
+            </div>
+
+            <div id="admin-panel" class="hidden space-y-4">
+                <div class="card-surface rounded-3xl p-4 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-rosewood-dark">Yönetici</span>
+                        <h2 class="font-serif text-2xl font-bold text-ink">LA VIE EN ROSA Panel</h2>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="resetState()" class="px-3 py-1.5 rounded-xl border border-rosewood/40 text-xs font-semibold">Sıfırla</button>
+                        <button type="button" onclick="logoutAdmin()" class="px-3 py-1.5 rounded-xl btn-primary text-xs font-semibold">Kilitle</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" id="atab-appts" onclick="switchAdminTab('appts')" class="py-2.5 rounded-xl text-xs font-semibold bg-ink text-blush-50">Randevular</button>
+                    <button type="button" id="atab-stamps" onclick="switchAdminTab('stamps')" class="py-2.5 rounded-xl text-xs font-semibold card-surface text-ink">Damgalar</button>
+                    <button type="button" id="atab-prices" onclick="switchAdminTab('prices')" class="py-2.5 rounded-xl text-xs font-semibold card-surface text-ink">Fiyat & PIN</button>
+                </div>
+
+                <div id="admin-appts-box" class="space-y-3"></div>
+                <div id="admin-stamps-box" class="hidden space-y-3"></div>
+                <div id="admin-prices-box" class="hidden card-surface rounded-3xl p-5 space-y-4"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mt-10 px-4 text-center text-xs text-ink/65">
+        <p class="font-serif text-sm font-bold tracking-wider text-ink">LA VIE EN ROSA</p>
+        <p>Her 6. İşlemde %20 İndirim!</p>
+    </footer>
+
+    <script>
+        const STORAGE_KEY = 'lvr_first_style_v4';
+        const PIN_KEY = 'lvr_admin_pin_v2';
+        const DEFAULT_PIN = '1854';
+        const BUFFER_MIN = 15;
+
+        function getPin() { return localStorage.getItem(PIN_KEY) || DEFAULT_PIN; }
+        function dateOffset(days) {
+            const d = new Date(); d.setDate(d.getDate() + days);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+        function defaultState() {
+            return {
+                openHour: 10, closeHour: 19,
+                services: [
+                    { id: 's1', name: 'Manikür + Jel Güçlendirme + Minimal 2 Nail Art', price: 600, duration: 90 },
+                    { id: 's2', name: 'Manikür + Nail Art + Kalıcı Oje', price: 600, duration: 90 },
+                    { id: 's3', name: 'Protez Tırnak + Kalıcı Oje', price: 800, duration: 120 },
+                    { id: 's4', name: 'Manikür', price: 300, duration: 45 }
+                ],
+                addons: [
+                    { id: 'a1', name: 'Çıkartma (Set)', price: 150, extraMin: 15, qtyMode: false },
+                    { id: 'a3', name: 'French (Set)', price: 100, extraMin: 15, qtyMode: false },
+                    { id: 'a4', name: 'İnci Tozu (Set)', price: 200, extraMin: 10, qtyMode: false },
+                    { id: 'a5', name: 'Cat Eyes (Set)', price: 250, extraMin: 10, qtyMode: false },
+                    { id: 'a6', name: 'Ombre (Set)', price: 400, extraMin: 20, qtyMode: false },
+                    { id: 'a7', name: 'Kabartma (tırnak başına)', price: 75, extraMin: 5, qtyMode: true },
+                    { id: 'a8', name: 'Taş / İnci (adet)', price: 5, extraMin: 0, qtyMode: true },
+                    { id: 'a9', name: 'Charm (adet)', price: 40, extraMin: 5, qtyMode: true },
+                    { id: 'a10', name: 'Ekstra Uzunluk (Set)', price: 100, extraMin: 15, qtyMode: false }
+                ],
+                customers: [],
+                appointments: []
+            };
+        }
+
+        let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || defaultState();
+        let selectedServiceId = 's1', selectedAddons = {}, selectedDate = dateOffset(0), selectedTime = null, adminAuthed = false, lastCode = '';
+
+        function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+        function normCode(v) { return (v || '').trim().toUpperCase().replace(/\s+/g, ''); }
+        function toast(msg, isErr = false) {
+            const box = document.getElementById('toast-box');
+            const el = document.createElement('div');
+            el.className = `px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium shadow-lg ${isErr ? 'bg-red-800 text-white' : 'bg-ink text-blush-50 border border-rosewood/50'}`;
+            el.textContent = msg; box.appendChild(el); setTimeout(() => el.remove(), 3000);
+        }
+        function switchView(v) {
+            document.getElementById('view-customer').classList.toggle('hidden', v !== 'customer');
+            document.getElementById('view-admin').classList.toggle('hidden', v !== 'admin');
+            document.getElementById('nav-customer').className = v === 'customer' ? 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-ink text-blush-50 transition' : 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-ink hover:bg-blush-200/60 transition';
+            document.getElementById('nav-admin').className = v === 'admin' ? 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-ink text-blush-50 transition' : 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-ink hover:bg-blush-200/60 transition';
+            if (v === 'admin' && adminAuthed) renderAdmin();
+        }
+        function switchCustomerTab(t) {
+            document.getElementById('tab-book-content').classList.toggle('hidden', t !== 'book');
+            document.getElementById('tab-card-content').classList.toggle('hidden', t !== 'card');
+            document.getElementById('sub-book').className = t === 'book' ? 'py-3 px-4 rounded-2xl text-sm font-semibold bg-ink text-blush-50 shadow transition' : 'py-3 px-4 rounded-2xl text-sm font-semibold card-surface text-ink hover:bg-white transition';
+            document.getElementById('sub-card').className
+            
